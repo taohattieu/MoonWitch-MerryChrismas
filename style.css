@@ -1,0 +1,247 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+
+/* ===== CANVAS TUYẾT ===== */
+#snow{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  display:block;
+  pointer-events:none;
+  z-index:5; /* nằm trên nền + trên scene */
+}
+
+/* ===== SCENE ===== */
+.scene{
+  width:100vw;height:100vh;
+  background:url("noel1.gif") center/cover no-repeat;
+  position:relative;
+  z-index:2;
+}
+
+.title{
+  position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  font-size:54px;color:#ffd1ea;
+  text-shadow:0 0 10px #ff7bb8, 0 0 25px #ff4fa2;
+}
+
+/* ===== SANTA + BUBBLE LUÔN HIỆN ===== */
+.santa-wrap{
+  position:absolute;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10; /* trên tuyết */
+  cursor:pointer;
+  user-select:none;
+  animation:santaWave 2.8s ease-in-out infinite;
+}
+.santa-img{
+  width:350px;
+  pointer-events:none;
+}
+.santa-bubble{
+  position:absolute;
+  bottom:100%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#fff;
+  color:#333;
+  padding:14px 18px;
+  border-radius:16px;
+  font-size:15px;
+  line-height:1.45;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+  min-width:300px;
+  max-width:520px;
+}
+.santa-bubble::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  border:10px solid transparent;
+  border-top-color:#fff;
+}
+@keyframes santaWave{
+  0%,100%{transform:translateX(-50%) rotate(0deg)}
+  50%{transform:translateX(-50%) rotate(2deg)}
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.45);
+  opacity:0; visibility:hidden;
+  transition:.25s;
+  z-index:50; /* luôn nằm trên tuyết */
+}
+.overlay.show{opacity:1;visibility:visible}
+
+/* ===== BOOK WRAP ===== */
+.book-wrap{
+  position:fixed;
+  left:50%;
+  top:50%;
+  width:min(520px,92vw);
+  height:min(720px,82vh);
+
+  --openShift: 0px;
+  transform: translate(calc(-50% + var(--openShift)), -50%);
+  transition: transform .25s ease;
+}
+
+.close{
+  position:absolute;right:-10px;top:-10px;
+  width:34px;height:34px;border-radius:50%;
+  border:none;cursor:pointer;background:#fff;
+  font-size:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  z-index:9999;
+}
+
+.book{
+  position:relative;
+  width:100%;
+  height:100%;
+  perspective:2200px;
+}
+
+/* gáy sách */
+.book::before{
+  content:"";
+  position:absolute;
+  left:14px;
+  top:10px;
+  width:8px;
+  height:calc(100% - 20px);
+  background:linear-gradient(to right,
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.12),
+    rgba(255,255,255,0)
+  );
+  border-radius:10px;
+  z-index:5;
+  pointer-events:none;
+}
+
+/* Back cover (ẩn tới cuối) */
+.back-cover{
+  position:absolute; inset:0;
+  z-index:0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .25s ease;
+}
+.book.show-back .back-cover{
+  opacity:1;
+  visibility:visible;
+}
+.cover-face{
+  position:absolute; inset:0;
+  border-radius:16px;
+  padding:28px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: linear-gradient(#7b2d2d, #4b1414);
+  color:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);
+}
+.cover-face h2{letter-spacing:4px;margin:6px 0}
+
+/* Pages */
+.page{
+  position:absolute; inset:0;
+  transform-style:preserve-3d;
+  transform-origin:left center;
+  transition:transform .7s ease;
+  cursor:grab;
+}
+.page.turned{ transform:rotateY(-180deg); }
+.page.dragging{ transition:none; cursor:grabbing; }
+
+/* Paper */
+.paper{
+  position:absolute; inset:0;
+  background:linear-gradient(#fbfbfb,#ececec);
+  border-radius:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+  padding:28px 22px;
+  backface-visibility:hidden;
+  overflow:hidden;
+}
+.front{ transform:rotateY(0deg); }
+.back { transform:rotateY(180deg); }
+
+/* cong mép */
+.paper::after{
+  content:"";
+  position:absolute;
+  top:0; right:0;
+  width:110px; height:100%;
+  background:linear-gradient(to left,
+    rgba(0,0,0,0.18),
+    rgba(0,0,0,0.06),
+    rgba(255,255,255,0)
+  );
+  opacity:0;
+  transition:opacity .15s;
+  pointer-events:none;
+}
+.page.dragging .paper::after{ opacity:1; }
+
+/* bóng kéo */
+.page::before{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:16px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .15s;
+  box-shadow:0 25px 70px rgba(0,0,0,0.35);
+}
+.page.dragging::before{ opacity:1; }
+
+/* bìa trước */
+.cover-front{
+  position:absolute; inset:0;
+  border-radius:16px;
+  padding:28px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: linear-gradient(#8a1f3d, #4a0f22);
+  color:#fff;
+  box-shadow:0 22px 70px rgba(0,0,0,.40);
+  backface-visibility:hidden;
+}
+
+/* text */
+.paper h2{letter-spacing:2px;margin-bottom:14px;color:#b14930}
+.paper p{line-height:1.7;color:#004b4b;margin-top:28px}
+.hint{opacity:.7;font-size:13px;margin-top:155px}
+
+/* image page */
+.image-page{ padding:0; }
+.image-page img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:16px;
+  display:block;
+}
+
+@media (max-width:768px){
+  .title{font-size:38px}
+  .santa-img{width:130px}
+  .paper{padding:18px 14px}
+  .paper p{font-size:14px}
+}

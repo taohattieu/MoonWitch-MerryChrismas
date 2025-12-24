@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flip Book Noel</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- TUYẾT RƠI (canvas phủ toàn trang) -->
+  <canvas id="snow"></canvas>
+
+  <div class="scene">
+    <h1 class="title">Merry Christmas</h1>
+
+    <!-- ÔNG GIÀ NOEL (click để mở sách) -->
+    <div class="santa-wrap" id="openBookBtn">
+      <img src="onggia.gif" alt="Santa" class="santa-img">
+      <div class="santa-bubble" id="santaBubble">
+        🎄 Merry Christmas! <br>
+        💌 Click vào ta sẽ có điều bất ngờ!
+      </div>
+    </div>
+
+    <!-- Overlay sách -->
+    <div class="overlay" id="overlay">
+      <div class="book-wrap">
+        <button class="close" id="closeBtn">×</button>
+
+        <div class="book" id="book">
+          <!-- BÌA SAU: chỉ hiện khi lật tới cuối -->
+          <div class="back-cover" id="backCover">
+            <div class="cover-face">
+              <h2>Hết lật được nữa rùi á😁 </h2>
+              <p>♥♥♥</p>
+            </div>
+          </div>
+
+          <!-- BÌA TRƯỚC -->
+          <div class="page flippable cover-page">
+            <div class="front cover-front">
+              <h2>Làm vội nên chưa ok lắm</h2>
+              <h2>mong rằng e k chê😁</h2>
+              <p class="hint">Click nửa phải để lật →</p>
+            </div>
+            <div class="back paper">
+              <p>Chúc em giáng sinh an lành, ấm áp ngập tràn niềm vui🎄</p>
+              <p>Mong rằng nụ cười của em sẽ luôn toả sáng lấp lánh như ánh đèn đêm Noel.</p>
+              <p>Sớm chạm tay vào ước mơ nhé!</p>
+              <p>Luôn tự tin và tỏa sáng trên con đường sắp tới.</p>
+              <p>Vững tin và bản lĩnh để chinh phục mọi thử thách.</p>
+              <p>Mãi giữ nụ cười tỏa nắng trên môi.</p>
+              <p>Trẻ trung, vui vẻ và yêu đời hơn nữa.</p>
+            </div>
+          </div>
+
+          <!-- PAGE 1 (2 mặt ảnh) -->
+          <div class="page flippable">
+            <div class="front paper image-page">
+              <img src="p1.jpg" alt="page1 front">
+            </div>
+            <div class="back paper image-page">
+              <img src="p2.jpg" alt="page1 back">
+            </div>
+          </div>
+
+          <!-- PAGE 2 -->
+          <div class="page flippable">
+            <div class="front paper">
+              <p>Tâm hồn luôn an nhiên.</p>
+              <p>Một mùa Giáng sinh thật nhẹ nhàng.</p>
+              <p>Gác lại mọi âu lo phía sau.</p>
+              <p>Bình yên trong từng khoảnh khắc.</p>
+              <p>Vạn sự hanh thông, thuận lợi.</p>
+              <p>Gặp nhiều duyên lành trong năm tới.</p>
+              <p>May mắn sẽ luôn mỉm cười với em.</p>
+              <p>Mọi mong cầu đều thành hiện thực.</p>
+              <p></p>
+            </div>
+            <div class="back paper image-page">
+              <img src="p3.jpg" alt="page2 back">
+            </div>
+          </div>
+
+          <!-- PAGE 3 -->
+          <div class="page flippable">
+            <div class="front paper">
+              <p>Hãy cứ vô tư và hồn nhiên như thế này nhé, vì nụ cười của em chính là liều thuốc chữa lành tuyệt vời nhất cho mọi người xung quanh.</p>
+              <p>Hi vọng mọi buồn phiền sẽ dừng lại sau cánh cửa, để khi bước vào năm mới, hành trang của em chỉ toàn là niềm vui và hy vọng.</p>
+              <p>Hy vọng những ngày tháng tới, em sẽ luôn được bao bọc bởi sự dịu dàng. Dù ngoài kia có bão giông thế nào, mong em luôn tìm thấy một góc bình yên cho riêng mình.</p>
+              <p>Chúc em mỗi sáng thức dậy đều có một lý do để vui, mỗi tối đi ngủ đều có một giấc mơ đẹp.</p>
+              <p>Chúc em tất cả trừ vất vả, cười nhiều hơn và mong cho những điều may mắn tốt đẹp nhất sẽ luôn đến với em🎄</p>
+              <p class="hint">Click nửa trái để lật lại ←</p>
+            </div>
+            <div class="back paper image-page">
+              <img src="p4.jpg" alt="page3 back">
+            </div>
+          </div>
+
+        </div><!-- /book -->
+      </div><!-- /book-wrap -->
+    </div><!-- /overlay -->
+  </div><!-- /scene -->
+
+  <!-- NHẠC NỀN -->
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
